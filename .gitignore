@@ -1,0 +1,37 @@
+// Sélectionner tous les boutons like
+const posts = document.querySelectorAll(".post");
+
+posts.forEach(post => {
+    const likeBtn = post.querySelector(".like");
+    const commentBtn = post.querySelector(".fa-comment");
+    const commentSection = post.querySelector(".comments");
+
+    // Créer compteur de likes
+    let likeCount = 0;
+    const likeCounter = document.createElement("span");
+    likeCounter.textContent = "0 likes";
+    likeCounter.style.marginLeft = "10px";
+    likeBtn.after(likeCounter);
+
+    // Gestion du clic sur Like
+    likeBtn.addEventListener("click", () => {
+        if(likeBtn.style.color === "red") {
+            likeBtn.style.color = "#000";
+            likeCount--;
+        } else {
+            likeBtn.style.color = "red";
+            likeCount++;
+        }
+        likeCounter.textContent = `${likeCount} likes`;
+    });
+
+    // Gestion des commentaires dynamiques
+    commentBtn.addEventListener("click", () => {
+        const commentText = prompt("Écris ton commentaire :");
+        if(commentText) {
+            const p = document.createElement("p");
+            p.innerHTML = `<strong>Toi:</strong> ${commentText}`;
+            commentSection.appendChild(p);
+        }
+    });
+});
